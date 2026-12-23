@@ -346,10 +346,11 @@ drawCalendar();
 
 /* BRUSSELS WEATHER */
 
-function loadWeather() {
-    var url = "https://wttr.in/Brussels?format=j1";
-    var request = new XMLHttpRequest();
 
+function loadWeather() {
+    var url = "https://cyber-weather.jordy-75.workers.dev/";
+
+    var request = new XMLHttpRequest();
     request.open("GET", url, true);
     request.timeout = 15000;
 
@@ -358,20 +359,21 @@ function loadWeather() {
             if (request.status === 200) {
                 try {
                     var data = JSON.parse(request.responseText);
-var conditions = data.current_condition ||
-    (data.data && data.data.current_condition);
-var current = conditions[0];
+                    var current = data.current;
 
                     document.getElementById("temperature").innerHTML =
-                        current.temp_C + "°C";
+                        Math.round(current.temperature_2m) + "°C";
 
                     document.getElementById("weatherInfo").innerHTML =
-                        "Resimțită: " + current.FeelsLikeC + "°C" +
-                        "<br>Umiditate: " + current.humidity + "%" +
-                        "<br>Vânt: " + current.windspeedKmph + " km/h";
+                        "Resimțită: " +
+                        Math.round(current.apparent_temperature) + "°C" +
+                        "<br>Umiditate: " +
+                        current.relative_humidity_2m + "%" +
+                        "<br>Vânt: " +
+                        current.wind_speed_10m + " km/h";
 
                     document.getElementById("weatherStatus").innerHTML =
-                        "Brussels • Date actualizate";
+                        "Brussels • Live";
 
                 } catch (e) {
                     showWeatherError();
@@ -382,14 +384,8 @@ var current = conditions[0];
         }
     };
 
-    request.onerror = function() {
-    document.getElementById("weatherInfo").innerHTML =
-        "Eroare de conexiune (CORS sau SSL)";
-    document.getElementById("weatherStatus").innerHTML =
-        "Safari iOS 9";
-};
+    request.onerror = showWeatherError;
     request.ontimeout = showWeatherError;
-
     request.send(null);
 }
 
@@ -403,6 +399,7 @@ function showWeatherError() {
 
 loadWeather();
 setInterval(loadWeather, 600000);
+
 
 </script>
 
