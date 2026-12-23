@@ -305,55 +305,50 @@ function weatherInfo(code){
  return ["🌡","Weather update"];
 }
 
+
 function loadWeather(){
  var url="https://api.open-meteo.com/v1/forecast"+
  "?latitude=50.8503&longitude=4.3517"+
- "&current=temperature_2m,relative_humidity_2m,"+
- "apparent_temperature,weather_code,wind_speed_10m"+
+ "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
  "&daily=weather_code,temperature_2m_max,temperature_2m_min"+
  "&timezone=Europe%2FBrussels&forecast_days=3";
 
- var request=new XMLHttpRequest();
- request.open("GET",url,true);
- request.timeout=15000;
+ fetch(url)
+ .then(function(response){
+  if(!response.ok) throw new Error("Weather error");
+  return response.json();
+ })
+ .then(function(data){
+  var c=data.current;
+  var info=weatherInfo(c.weather_code);
 
- request.onreadystatechange=function(){
-  if(request.readyState===4){
-   if(request.status===200){
-    try{
-     var data=JSON.parse(request.responseText);
-     var current=data.current;
-     var info=weatherInfo(current.weather_code);
+  document.getElementById("weatherIcon").innerHTML=info[0];
+  document.getElementById("temperature").innerHTML=Math.round(c.temperature_2m)+"°C";
+  document.getElementById("description").innerHTML=info[1];
+  document.getElementById("humidity").innerHTML=c.relative_humidity_2m+"%";
+  document.getElementById("wind").innerHTML=Math.round(c.wind_speed_10m)+" km/h";
+  document.getElementById("feels").innerHTML=Math.round(c.apparent_temperature)+"°C";
 
-     document.getElementById("weatherIcon").innerHTML=info[0];
-     document.getElementById("temperature").innerHTML=
-      Math.round(current.temperature_2m)+"°C";
-     document.getElementById("description").innerHTML=info[1];
-     document.getElementById("humidity").innerHTML=
-      current.relative_humidity_2m+"%";
-     document.getElementById("wind").innerHTML=
-      Math.round(current.wind_speed_10m)+" km/h";
-     document.getElementById("feels").innerHTML=
-      Math.round(current.apparent_temperature)+"°C";
+  var d=data.daily;
+  var names=["Today","Tomorrow","Day after"];
+  var html="";
 
-     var days=data.daily;
-     var html="";
-     var names=["Today","Tomorrow","Day after"];
+  for(var i=0;i<3;i++){
+   var info2=weatherInfo(d.weather_code[i]);
+   html+='<div class="forecast-item">'+names[i]+
+   '<strong>'+info2[0]+'</strong>'+info2[1]+'<br>'+
+   Math.round(d.temperature_2m_max[i])+'° / '+
+   Math.round(d.temperature_2m_min[i])+'°</div>';
+  }
 
-     for(var i=0;i<3;i++){
-      var forecastInfo=weatherInfo(days.weather_code[i]);
-      html+='<div class="forecast-item">'+names[i]+
-       '<strong>'+forecastInfo[0]+'</strong>'+
-       forecastInfo[1]+'<br>'+
-       Math.round(days.temperature_2m_max[i])+'° / '+
-       Math.round(days.temperature_2m_min[i])+'°</div>';
-     }
+  document.getElementById("forecast").innerHTML=html;
+  document.getElementById("weatherStatus").innerHTML="Weather updated";
+ })
+ .catch(function(){
+  weatherError();
+ });
+}
 
-     document.getElementById("forecast").innerHTML=html;
-     document.getElementById("weatherStatus").innerHTML=
-      "Updated: "+new Date().toLocaleTimeString();
-    }catch(e){
-     weatherError();
     }
    }else{
     weatherError();
