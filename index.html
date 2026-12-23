@@ -70,26 +70,40 @@ button{
  display:inline-block;
  min-width:150px;
 }
-.calendar{
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:5px;
- margin-top:12px;
+
+.calendar {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 0;
 }
-.day,.weekday{
- padding:9px 2px;
- font-size:13px;
+
+.calendar > div {
+  display: inline-block;
+  width: 14.285%;
+  box-sizing: border-box;
+  vertical-align: middle;
+  font-size: 12px;
+  padding: 9px 1px;
 }
-.weekday{color:#a66bff;font-weight:bold}
-.day{
- background:#101a30;
- border-radius:6px;
+
+.calendar .weekday {
+  color: #a66bff;
+  font-weight: bold;
 }
-.today{
- background:#00cfff;
- color:#050611;
- font-weight:bold;
- box-shadow:0 0 12px #00cfff;
+
+.calendar .day {
+  background: #101a30;
+  border-radius: 6px;
+  color: #e8faff;
+}
+
+.calendar .today {
+  background: #00cfff;
+  color: #050611;
+  font-weight: bold;
+}
+
 }
 .weather-main{
  font-size:42px;
