@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER//CORE 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050611;
+ color:#e8faff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{
+ padding:25px 10px 12px;
+ color:#00eaff;
+ font-size:25px;
+ font-weight:bold;
+ letter-spacing:4px;
+ text-shadow:0 0 15px #00d9ff;
+}
+.subtitle{
+ color:#a66bff;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:22px;
+}
+.panel{
+ background:#0b1021;
+ border:1px solid #174b70;
+ border-radius:14px;
+ margin:14px auto;
+ padding:18px;
+ width:92%;
+ max-width:650px;
+ box-shadow:0 0 15px rgba(0,210,255,.13);
+}
+.time{
+ font-size:52px;
+ font-weight:bold;
+ color:#00eaff;
+ text-shadow:0 0 18px #00cfff;
+}
+.date{
+ color:#bd8cff;
+ font-size:16px;
+ margin-top:8px;
+}
+h2{
+ color:#a66bff;
+ font-size:16px;
+ letter-spacing:3px;
+ margin:5px 0 16px;
+}
+button{
+ background:#111c35;
+ color:#00eaff;
+ border:1px solid #00cfff;
+ border-radius:7px;
+ padding:9px 16px;
+ font-size:16px;
+ margin:5px;
+}
+#month{
+ color:#fff;
+ font-size:17px;
+ display:inline-block;
+ min-width:150px;
+}
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+ margin-top:12px;
+}
+.day,.weekday{
+ padding:9px 2px;
+ font-size:13px;
+}
+.weekday{color:#a66bff;font-weight:bold}
+.day{
+ background:#101a30;
+ border-radius:6px;
+}
+.today{
+ background:#00cfff;
+ color:#050611;
+ font-weight:bold;
+ box-shadow:0 0 12px #00cfff;
+}
+.weather-main{
+ font-size:42px;
+ color:#00eaff;
+ margin:8px;
+}
+.weather-desc{
+ color:#c49aff;
+ font-size:17px;
+}
+.weather-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px;
+ margin-top:18px;
+}
+.weather-item{
+ background:#111a30;
+ border-radius:8px;
+ padding:12px 5px;
+ color:#b9c9e8;
+ font-size:13px;
+}
+.weather-item strong{
+ display:block;
+ color:#00eaff;
+ font-size:17px;
+ margin-top:6px;
+}
+.forecast{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-top:18px;
+}
+.forecast-item{
+ background:#111a30;
+ border-radius:8px;
+ padding:12px 3px;
+ font-size:12px;
+ color:#c8d8ee;
+}
+.forecast-item strong{
+ display:block;
+ color:#00eaff;
+ font-size:16px;
+ margin:7px 0;
+}
+.status{
+ color:#7e91b8;
+ font-size:11px;
+ margin-top:14px;
+}
+footer{
+ color:#65718f;
+ font-size:10px;
+ letter-spacing:2px;
+ padding:20px;
+}
+@media (max-width:380px){
+ .time{font-size:42px}
+ .panel{padding:13px}
+}
+</style>
+</head>
+<body>
+
+<header>CYBER//CORE</header>
+<div class="subtitle">PERSONAL DIGITAL DASHBOARD 2.0</div>
+
+<div class="panel">
+ <h2>LOCAL TIME</h2>
+ <div class="time" id="clock">00:00:00</div>
+ <div class="date" id="date">Loading...</div>
+</div>
+
+<div class="panel">
+ <h2>MONTHLY CALENDAR</h2>
+ <div>
+  <button onclick="changeMonth(-1)">&lt;</button>
+  <span id="month"></span>
+  <button onclick="changeMonth(1)">&gt;</button>
+ </div>
+ <div class="calendar" id="calendar"></div>
+</div>
+
+<div class="panel">
+ <h2>WEATHER / BRUSSELS</h2>
+ <div class="weather-main" id="weatherIcon">☀</div>
+ <div class="weather-main" id="temperature">--°C</div>
+ <div class="weather-desc" id="description">Loading weather...</div>
+
+ <div class="weather-grid">
+  <div class="weather-item">
+   HUMIDITY
+   <strong id="humidity">--%</strong>
+  </div>
+  <div class="weather-item">
+   WIND
+   <strong id="wind">-- km/h</strong>
+  </div>
+  <div class="weather-item">
+   FEELS LIKE
+   <strong id="feels">--°C</strong>
+  </div>
+  <div class="weather-item">
+   LOCATION
+   <strong>Brussels</strong>
+  </div>
+ </div>
+
+ <h2 style="margin-top:22px">3 DAY FORECAST</h2>
+ <div class="forecast" id="forecast">
+  <div class="forecast-item">Loading...</div>
+ </div>
+ <div class="status" id="weatherStatus">Connecting to weather service...</div>
+</div>
+
+<footer>CYBER//CORE 2.0 — SYSTEM ONLINE</footer>
+
+<script>
+var monthNames=[
+ "January","February","March","April",
+ "May","June","July","August",
+ "September","October","November","December"
+];
+
+var dayNames=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+var shownDate=new Date();
+
+function updateClock(){
+ var now=new Date();
+ var h=("0"+now.getHours()).slice(-2);
+ var m=("0"+now.getMinutes()).slice(-2);
+ var s=("0"+now.getSeconds()).slice(-2);
+
+ document.getElementById("clock").innerHTML=
+ h+":"+m+":"+s;
+
+ var options={
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ };
+
+ document.getElementById("date").innerHTML=
+ now.toLocaleDateString("en-GB",options);
+}
+
+function drawCalendar(){
+ var year=shownDate.getFullYear();
+ var month=shownDate.getMonth();
+ var first=new Date(year,month,1).getDay();
+ var total=new Date(year,month+1,0).getDate();
+ var today=new Date();
+
+ document.getElementById("month").innerHTML=
+ monthNames[month]+" "+year;
+
+ var html="";
+ for(var i=0;i<7;i++){
+  html+='<div class="weekday">'+dayNames[i]+'</div>';
+ }
+
+ for(var j=0;j<first;j++){
+  html+='<div></div>';
+ }
+
+ for(var d=1;d<=total;d++){
+  var cls="";
+  if(d===today.getDate() &&
+     month===today.getMonth() &&
+     year===today.getFullYear()){
+   cls=" today";
+  }
+  html+='<div class="day'+cls+'">'+d+'</div>';
+ }
+
+ document.getElementById("calendar").innerHTML=html;
+}
+
+function changeMonth(amount){
+ shownDate.setMonth(shownDate.getMonth()+amount);
+ drawCalendar();
+}
+
+function weatherInfo(code){
+ if(code===0)return ["☀","Clear sky"];
+ if(code===1)return ["🌤","Mainly clear"];
+ if(code===2)return ["⛅","Partly cloudy"];
+ if(code===3)return ["☁","Overcast"];
+ if(code===45 || code===48)return ["🌫","Fog"];
+ if(code>=51 && code<=67)return ["🌧","Drizzle / Rain"];
+ if(code>=71 && code<=77)return ["❄","Snow"];
+ if(code>=80 && code<=82)return ["🌦","Rain showers"];
+ if(code>=85 && code<=86)return ["❄","Snow showers"];
+ if(code>=95)return ["⛈","Thunderstorm"];
+ return ["🌡","Weather update"];
+}
+
+function loadWeather(){
+ var url="https://api.open-meteo.com/v1/forecast"+
+ "?latitude=50.8503&longitude=4.3517"+
+ "&current=temperature_2m,relative_humidity_2m,"+
+ "apparent_temperature,weather_code,wind_speed_10m"+
+ "&daily=weather_code,temperature_2m_max,temperature_2m_min"+
+ "&timezone=Europe%2FBrussels&forecast_days=3";
+
+ var request=new XMLHttpRequest();
+ request.open("GET",url,true);
+ request.timeout=15000;
+
+ request.onreadystatechange=function(){
+  if(request.readyState===4){
+   if(request.status===200){
+    try{
+     var data=JSON.parse(request.responseText);
+     var current=data.current;
+     var info=weatherInfo(current.weather_code);
+
+     document.getElementById("weatherIcon").innerHTML=info[0];
+     document.getElementById("temperature").innerHTML=
+      Math.round(current.temperature_2m)+"°C";
+     document.getElementById("description").innerHTML=info[1];
+     document.getElementById("humidity").innerHTML=
+      current.relative_humidity_2m+"%";
+     document.getElementById("wind").innerHTML=
+      Math.round(current.wind_speed_10m)+" km/h";
+     document.getElementById("feels").innerHTML=
+      Math.round(current.apparent_temperature)+"°C";
+
+     var days=data.daily;
+     var html="";
+     var names=["Today","Tomorrow","Day after"];
+
+     for(var i=0;i<3;i++){
+      var forecastInfo=weatherInfo(days.weather_code[i]);
+      html+='<div class="forecast-item">'+names[i]+
+       '<strong>'+forecastInfo[0]+'</strong>'+
+       forecastInfo[1]+'<br>'+
+       Math.round(days.temperature_2m_max[i])+'° / '+
+       Math.round(days.temperature_2m_min[i])+'°</div>';
+     }
+
+     document.getElementById("forecast").innerHTML=html;
+     document.getElementById("weatherStatus").innerHTML=
+      "Updated: "+new Date().toLocaleTimeString();
+    }catch(e){
+     weatherError();
+    }
+   }else{
+    weatherError();
+   }
+  }
+ };
+
+ request.ontimeout=function(){weatherError();};
+ request.onerror=function(){weatherError();};
+ request.send(null);
+}
+
+function weatherError(){
+ document.getElementById("description").innerHTML=
+  "Weather unavailable";
+ document.getElementById("weatherStatus").innerHTML=
+  "Check internet connection and try again later.";
+}
+
+updateClock();
+drawCalendar();
+loadWeather();
+
+setInterval(updateClock,1000);
+setInterval(loadWeather,1800000);
+</script>
+</body>
+</html>
