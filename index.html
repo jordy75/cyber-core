@@ -358,7 +358,9 @@ function loadWeather() {
             if (request.status === 200) {
                 try {
                     var data = JSON.parse(request.responseText);
-                    var current = data.current_condition[0];
+var conditions = data.current_condition ||
+    (data.data && data.data.current_condition);
+var current = conditions[0];
 
                     document.getElementById("temperature").innerHTML =
                         current.temp_C + "°C";
