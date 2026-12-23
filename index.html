@@ -1,91 +1,177 @@
 
 
+
 <!DOCTYPE html>
-<html lang="ro">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYBER//CORE</title>
+<title>CYBER//CORE 5.0</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
-    background: #050816;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #030611;
     color: #00eaff;
     font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
-.container {
-    height: 100vh;
+.screen {
     width: 100%;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.header {
-    text-align: center;
-    color: #a855f7;
-    font-size: 19px;
-    letter-spacing: 7px;
-    padding: 15px;
+    height: 100%;
+    padding: 12px;
 }
 
 .clock-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: #080e20;
-    border: 1px solid #16435b;
-    border-radius: 22px;
-    box-shadow: 0 0 35px rgba(0,234,255,0.12);
+    height: 58%;
+    width: 100%;
+    display: table;
+    text-align: center;
+    border-bottom: 1px solid #17416d;
+}
+
+.clock-inner {
+    display: table-cell;
+    vertical-align: middle;
 }
 
 .clock {
-    font-size: 125px;
+    font-size: 115px;
     font-weight: bold;
     letter-spacing: 5px;
-    text-shadow:
-        0 0 10px #00eaff,
-        0 0 30px #00eaff;
+    color: #00eaff;
+    text-shadow: 0 0 15px #008cff,
+                 0 0 35px #004cff;
 }
 
 .date {
-    color: #bd9cff;
-    font-size: 27px;
-    margin-top: 25px;
-    text-align: center;
+    color: #a78bfa;
+    font-size: 22px;
+    margin-top: 12px;
+    letter-spacing: 2px;
 }
 
-.line {
-    width: 180px;
-    height: 2px;
-    background: #00eaff;
-    box-shadow: 0 0 15px #00eaff;
-    margin-top: 25px;
+.bottom {
+    width: 100%;
+    height: 40%;
+    padding-top: 12px;
 }
 
-.footer {
+.weather {
+    float: left;
+    width: 38%;
+    height: 100%;
     text-align: center;
-    color: #526985;
-    font-size: 13px;
-    letter-spacing: 5px;
-    padding: 18px;
+    border-right: 1px solid #17416d;
+    padding: 8px;
+}
+
+.weather-title {
+    color: #a78bfa;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.temperature {
+    font-size: 52px;
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 0 0 15px #008cff;
+}
+
+.weather-info {
+    color: #c4d5ef;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.status {
+    color: #91a8c9;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.calendar {
+    float: right;
+    width: 60%;
+    height: 100%;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.month-title {
+    color: #a78bfa;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.month-title button {
+    background: #09172c;
+    color: #00eaff;
+    border: 1px solid #17649a;
+    padding: 5px 13px;
+    font-size: 17px;
+    margin: 0 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th {
+    color: #a78bfa;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+td {
+    color: #d7eaff;
+    font-size: 15px;
+    padding: 5px 0;
+    border: 1px solid #102849;
+}
+
+.today {
+    background: #006a91;
+    color: white;
+    font-weight: bold;
 }
 
 @media (max-width: 700px) {
     .clock {
-        font-size: 65px;
+        font-size: 55px;
+        letter-spacing: 1px;
     }
+
     .date {
-        font-size: 19px;
+        font-size: 14px;
+    }
+
+    .temperature {
+        font-size: 32px;
+    }
+
+    .weather-title {
+        font-size: 11px;
+    }
+
+    .weather-info {
+        font-size: 12px;
+    }
+
+    td, th {
+        font-size: 11px;
+        padding: 3px 0;
     }
 }
 </style>
@@ -93,70 +179,85 @@ body {
 
 <body>
 
-<div class="container">
-
-    <div class="header">
-        CYBER // CORE SYSTEM
-    </div>
+<div class="screen">
 
     <div class="clock-area">
-
-        <div class="clock" id="clock">
-            00:00:00
+        <div class="clock-inner">
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="date" id="date">CYBER SYSTEM</div>
         </div>
-
-        <div class="date" id="date">
-            Se încarcă...
-        </div>
-
-        <div class="line"></div>
-
     </div>
 
-    <div class="footer">
-        BRUSSELS • BELGIUM • DIGITAL INTERFACE
-    </div>
+    <div class="bottom">
 
+        <div class="weather">
+            <div class="weather-title">BRUSSELS WEATHER</div>
+            <div class="temperature" id="temperature">--°C</div>
+            <div class="weather-info" id="weatherInfo">
+                Se conectează...
+            </div>
+            <div class="status" id="weatherStatus">
+                CYBER WEATHER
+            </div>
+        </div>
+
+        <div class="calendar">
+            <div class="month-title">
+                <button onclick="changeMonth(-1)">&lt;</button>
+                <span id="monthName"></span>
+                <button onclick="changeMonth(1)">&gt;</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>L</th>
+                        <th>M</th>
+                        <th>M</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>S</th>
+                        <th>D</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarDays"></tbody>
+            </table>
+        </div>
+
+    </div>
 </div>
 
 <script>
-var days = [
-    "Duminică",
-    "Luni",
-    "Marți",
-    "Miercuri",
-    "Joi",
-    "Vineri",
-    "Sâmbătă"
-];
 
-var months = [
-    "Ianuarie",
-    "Februarie",
-    "Martie",
-    "Aprilie",
-    "Mai",
-    "Iunie",
-    "Iulie",
-    "August",
-    "Septembrie",
-    "Octombrie",
-    "Noiembrie",
-    "Decembrie"
-];
+/* CLOCK */
 
 function updateClock() {
     var now = new Date();
 
-    var h = ("0" + now.getHours()).slice(-2);
-    var m = ("0" + now.getMinutes()).slice(-2);
-    var s = ("0" + now.getSeconds()).slice(-2);
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+
+    if (h < 10) h = "0" + h;
+    if (m < 10) m = "0" + m;
+    if (s < 10) s = "0" + s;
 
     document.getElementById("clock").innerHTML =
         h + ":" + m + ":" + s;
 
+    var days = [
+        "Duminică", "Luni", "Marți", "Miercuri",
+        "Joi", "Vineri", "Sâmbătă"
+    ];
+
+    var months = [
+        "Ianuarie", "Februarie", "Martie", "Aprilie",
+        "Mai", "Iunie", "Iulie", "August",
+        "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+    ];
+
     document.getElementById("date").innerHTML =
-        days[now.getDay()] + ", " +
+        days[now.getDay()] + " • " +
         now.getDate() + " " +
         months[now.getMonth()] + " " +
         now.getFullYear();
@@ -164,6 +265,182 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
+
+/* CALENDAR */
+
+var shownMonth = new Date().getMonth();
+var shownYear = new Date().getFullYear();
+
+function drawCalendar() {
+    var first = new Date(
+        shownYear, shownMonth, 1
+    ).getDay();
+
+    var total = new Date(
+        shownYear, shownMonth + 1, 0
+    ).getDate();
+
+    var today = new Date();
+
+    var names = [
+        "Ianuarie", "Februarie", "Martie", "Aprilie",
+        "Mai", "Iunie", "Iulie", "August",
+        "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+    ];
+
+    document.getElementById("monthName").innerHTML =
+        names[shownMonth] + " " + shownYear;
+
+    var start = first === 0 ? 6 : first - 1;
+    var day = 1;
+    var html = "";
+
+    for (var r = 0; r < 6; r++) {
+        html += "<tr>";
+
+        for (var c = 0; c < 7; c++) {
+            if ((r === 0 && c < start) || day > total) {
+                html += "<td>&nbsp;</td>";
+            } else {
+                var cls = "";
+
+                if (
+                    day === today.getDate() &&
+                    shownMonth === today.getMonth() &&
+                    shownYear === today.getFullYear()
+                ) {
+                    cls = ' class="today"';
+                }
+
+                html += "<td" + cls + ">" + day + "</td>";
+                day++;
+            }
+        }
+
+        html += "</tr>";
+
+        if (day > total) {
+            break;
+        }
+    }
+
+    document.getElementById("calendarDays").innerHTML = html;
+}
+
+function changeMonth(direction) {
+    shownMonth += direction;
+
+    if (shownMonth > 11) {
+        shownMonth = 0;
+        shownYear++;
+    }
+
+    if (shownMonth < 0) {
+        shownMonth = 11;
+        shownYear--;
+    }
+
+    drawCalendar();
+}
+
+drawCalendar();
+
+
+/* WEATHER */
+
+var weatherRequest = null;
+
+function loadWeather() {
+    if (weatherRequest !== null) {
+        return;
+    }
+
+    document.getElementById("weatherStatus").innerHTML =
+        "Se conectează...";
+
+    var request = new XMLHttpRequest();
+    weatherRequest = request;
+
+    request.open(
+        "GET",
+        "https://cyber-weather.jordy-75.workers.dev/",
+        true
+    );
+
+    request.timeout = 15000;
+
+    request.onreadystatechange = function() {
+        if (request.readyState === 4) {
+            weatherRequest = null;
+
+            if (request.status === 200) {
+                try {
+                    var data = JSON.parse(request.responseText);
+                    var current = data.current;
+
+                    if (!current) {
+                        showWeatherError("Date invalide");
+                        return;
+                    }
+
+                    document.getElementById("temperature").innerHTML =
+                        Math.round(current.temperature_2m) + "°C";
+
+                    document.getElementById("weatherInfo").innerHTML =
+                        "Resimțită: " +
+                        Math.round(current.apparent_temperature) + "°C" +
+                        "<br>Umiditate: " +
+                        current.relative_humidity_2m + "%" +
+                        "<br>Vânt: " +
+                        current.wind_speed_10m + " km/h";
+
+                    document.getElementById("weatherStatus").innerHTML =
+                        "Brussels • Actualizat";
+
+                } catch (e) {
+                    showWeatherError("Eroare date");
+                }
+            } else {
+                showWeatherError("Server: " + request.status);
+            }
+        }
+    };
+
+    request.onerror = function() {
+        weatherRequest = null;
+        showWeatherError("Eroare conexiune");
+    };
+
+    request.ontimeout = function() {
+        weatherRequest = null;
+        showWeatherError("Timp expirat");
+    };
+
+    request.onabort = function() {
+        weatherRequest = null;
+        showWeatherError("Cerere anulată");
+    };
+
+    try {
+        request.send(null);
+    } catch (e) {
+        weatherRequest = null;
+        showWeatherError("Eroare trimitere");
+    }
+}
+
+function showWeatherError(message) {
+    document.getElementById("temperature").innerHTML = "--°C";
+    document.getElementById("weatherInfo").innerHTML =
+        "Meteo indisponibil";
+    document.getElementById("weatherStatus").innerHTML =
+        message;
+}
+
+loadWeather();
+setInterval(loadWeather, 600000);
+
 </script>
 
 </body>
