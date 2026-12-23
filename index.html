@@ -275,6 +275,32 @@ function showWeatherError(message) {
 }
 
 function cyberWeatherCallback(data) {
+  try {
+    if (!data || !data.current) {
+      showWeatherError("Date meteo indisponibile");
+      return;
+    }
+
+    var c = data.current;
+
+    document.getElementById("temperature").innerHTML =
+      c.temperature_2m + "°C";
+
+    document.getElementById("feels").innerHTML =
+      c.apparent_temperature + "°C";
+
+    document.getElementById("humidity").innerHTML =
+      c.relative_humidity_2m + "%";
+
+    document.getElementById("wind").innerHTML =
+      c.wind_speed_10m;
+
+    showWeatherError("BRUSSELS • ACTUALIZAT");
+
+  } catch (error) {
+    showWeatherError("Eroare la afisarea vremii");
+  }
+}function loadWeather() {
   if (!data || !data.current) {
     showWeatherError("Date meteo indisponibile");
     return;
