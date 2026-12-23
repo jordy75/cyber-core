@@ -382,7 +382,12 @@ var current = conditions[0];
         }
     };
 
-    request.onerror = showWeatherError;
+    request.onerror = function() {
+    document.getElementById("weatherInfo").innerHTML =
+        "Eroare de conexiune (CORS sau SSL)";
+    document.getElementById("weatherStatus").innerHTML =
+        "Safari iOS 9";
+};
     request.ontimeout = showWeatherError;
 
     request.send(null);
