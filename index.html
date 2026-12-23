@@ -1,379 +1,315 @@
 
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CYBER//CORE 2.0</title>
+<title>CYBER//CORE 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#050611;
- color:#e8faff;
+ margin:0;padding:16px;
+ background:#030713;
+ color:#eafaff;
  font-family:Arial,sans-serif;
  text-align:center;
 }
-header{
- padding:25px 10px 12px;
- color:#00eaff;
- font-size:25px;
+.header{
+ font-size:24px;
+ letter-spacing:5px;
+ color:#55eaff;
+ text-shadow:0 0 15px #00cfff;
+ margin:18px 0 28px;
  font-weight:bold;
- letter-spacing:4px;
- text-shadow:0 0 15px #00d9ff;
 }
 .subtitle{
- color:#a66bff;
- font-size:11px;
- letter-spacing:3px;
- margin-bottom:22px;
-}
-.panel{
- background:#0b1021;
- border:1px solid #174b70;
- border-radius:14px;
- margin:14px auto;
- padding:18px;
- width:92%;
- max-width:650px;
- box-shadow:0 0 15px rgba(0,210,255,.13);
-}
-.time{
- font-size:52px;
- font-weight:bold;
- color:#00eaff;
- text-shadow:0 0 18px #00cfff;
-}
-.date{
- color:#bd8cff;
- font-size:16px;
+ color:#8866ff;
+ letter-spacing:4px;
+ font-size:10px;
  margin-top:8px;
 }
-h2{
- color:#a66bff;
- font-size:16px;
- letter-spacing:3px;
- margin:5px 0 16px;
+.panel{
+ max-width:650px;
+ margin:18px auto;
+ padding:22px 12px;
+ border:1px solid #155d82;
+ border-radius:15px;
+ background:linear-gradient(145deg,#101d35,#080d1d);
+ box-shadow:0 0 20px rgba(0,195,255,.15),
+ inset 0 0 20px rgba(90,40,255,.05);
 }
+.title{
+ color:#a17bff;
+ font-size:14px;
+ letter-spacing:4px;
+ margin-bottom:18px;
+}
+.clock{
+ font-size:clamp(48px,12vw,88px);
+ font-weight:bold;
+ color:#65f4ff;
+ letter-spacing:2px;
+ text-shadow:0 0 8px #00d9ff,0 0 25px #008cff;
+ white-space:nowrap;
+}
+.date{
+ color:#b5c8e8;
+ font-size:15px;
+ margin-top:12px;
+ letter-spacing:1px;
+}
+.calendar-controls{margin-bottom:15px}
 button{
- background:#111c35;
- color:#00eaff;
- border:1px solid #00cfff;
+ background:#101e3c;
+ color:#55eaff;
+ border:1px solid #237ba7;
  border-radius:7px;
- padding:9px 16px;
- font-size:16px;
- margin:5px;
-}
-#month{
- color:#fff;
+ padding:9px 18px;
  font-size:17px;
+ margin:0 10px;
+}
+#monthName{
  display:inline-block;
- min-width:150px;
+ min-width:125px;
+ color:white;
+ font-size:16px;
 }
-
-.calendar {
-  display: block;
-  width: 100%;
-  text-align: center;
-  font-size: 0;
+#calendar{max-width:430px;margin:auto}
+.weekday,.day{
+ display:inline-block;
+ width:13.5%;
+ padding:10px 0;
+ vertical-align:middle;
 }
-
-.calendar > div {
-  display: inline-block;
-  width: 14.285%;
-  box-sizing: border-box;
-  vertical-align: middle;
-  font-size: 12px;
-  padding: 9px 1px;
+.weekday{
+ color:#4cddff;
+ font-size:11px;
+ font-weight:bold;
 }
-
-.calendar .weekday {
-  color: #a66bff;
-  font-weight: bold;
+.day{
+ color:#d5e5ff;
+ font-size:14px;
+ border-radius:7px;
 }
-
-.calendar .day {
-  background: #101a30;
-  border-radius: 6px;
-  color: #e8faff;
+.today{
+ background:#087da9;
+ color:white;
+ box-shadow:0 0 12px #00cfff;
+ font-weight:bold;
 }
-
-.calendar .today {
-  background: #00cfff;
-  color: #050611;
-  font-weight: bold;
+.temperature{
+ font-size:76px;
+ color:#5ceeff;
+ font-weight:bold;
+ text-shadow:0 0 12px #00d9ff,0 0 30px #007bff;
+ margin:10px 0;
 }
-
+.weather-description{
+ color:#d9e8ff;
+ font-size:18px;
 }
-.weather-main{
- font-size:42px;
- color:#00eaff;
- margin:8px;
-}
-.weather-desc{
- color:#c49aff;
- font-size:17px;
-}
-.weather-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:9px;
- margin-top:18px;
-}
-.weather-item{
- background:#111a30;
- border-radius:8px;
- padding:12px 5px;
- color:#b9c9e8;
- font-size:13px;
-}
-.weather-item strong{
- display:block;
- color:#00eaff;
- font-size:17px;
- margin-top:6px;
+.details{
+ color:#9cb9d9;
+ font-size:14px;
+ line-height:2;
+ margin-top:15px;
 }
 .forecast{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:7px;
+ color:#b8d2f3;
+ font-size:13px;
+ line-height:2;
  margin-top:18px;
 }
-.forecast-item{
- background:#111a30;
- border-radius:8px;
- padding:12px 3px;
- font-size:12px;
- color:#c8d8ee;
-}
-.forecast-item strong{
- display:block;
- color:#00eaff;
- font-size:16px;
- margin:7px 0;
-}
-.status{
- color:#7e91b8;
- font-size:11px;
- margin-top:14px;
-}
-footer{
- color:#65718f;
+.footer{
+ color:#46627e;
  font-size:10px;
- letter-spacing:2px;
- padding:20px;
+ letter-spacing:3px;
+ margin:30px 0 15px;
 }
-@media (max-width:380px){
- .time{font-size:42px}
- .panel{padding:13px}
+@media(max-width:380px){
+ body{padding:9px}
+ .clock{font-size:48px}
+ .temperature{font-size:60px}
+ .panel{padding:18px 5px}
+ .weekday,.day{padding:9px 0}
 }
 </style>
 </head>
 <body>
 
-<header>CYBER//CORE</header>
-<div class="subtitle">PERSONAL DIGITAL DASHBOARD 2.0</div>
+<div class="header">
+CYBER//CORE
+<div class="subtitle">NEXT GENERATION INTERFACE · 3.0</div>
+</div>
 
 <div class="panel">
- <h2>LOCAL TIME</h2>
- <div class="time" id="clock">00:00:00</div>
+ <div class="title">◈ SYSTEM CLOCK ◈</div>
+ <div class="clock" id="clock">00:00:00</div>
  <div class="date" id="date">Loading...</div>
 </div>
 
 <div class="panel">
- <h2>MONTHLY CALENDAR</h2>
- <div>
+ <div class="title">◈ MONTHLY CALENDAR ◈</div>
+ <div class="calendar-controls">
   <button onclick="changeMonth(-1)">&lt;</button>
-  <span id="month"></span>
+  <span id="monthName"></span>
   <button onclick="changeMonth(1)">&gt;</button>
  </div>
- <div class="calendar" id="calendar"></div>
+ <div id="calendar"></div>
 </div>
 
 <div class="panel">
- <h2>WEATHER / BRUSSELS</h2>
- <div class="weather-main" id="weatherIcon">☀</div>
- <div class="weather-main" id="temperature">--°C</div>
- <div class="weather-desc" id="description">Loading weather...</div>
-
- <div class="weather-grid">
-  <div class="weather-item">
-   HUMIDITY
-   <strong id="humidity">--%</strong>
-  </div>
-  <div class="weather-item">
-   WIND
-   <strong id="wind">-- km/h</strong>
-  </div>
-  <div class="weather-item">
-   FEELS LIKE
-   <strong id="feels">--°C</strong>
-  </div>
-  <div class="weather-item">
-   LOCATION
-   <strong>Brussels</strong>
-  </div>
+ <div class="title">◈ BRUSSELS WEATHER ◈</div>
+ <div class="temperature" id="temperature">--°C</div>
+ <div class="weather-description" id="description">
+ Connecting to weather system...
  </div>
-
- <h2 style="margin-top:22px">3 DAY FORECAST</h2>
- <div class="forecast" id="forecast">
-  <div class="forecast-item">Loading...</div>
+ <div class="details" id="details">
+ Humidity: --<br>Wind: --<br>Feels like: --°C
  </div>
- <div class="status" id="weatherStatus">Connecting to weather service...</div>
+ <div class="forecast" id="forecast"></div>
 </div>
 
-<footer>CYBER//CORE 2.0 — SYSTEM ONLINE</footer>
+<div class="footer">
+SYSTEM ONLINE · CYBERCORE 3.0
+</div>
 
 <script>
-var monthNames=[
- "January","February","March","April",
- "May","June","July","August",
- "September","October","November","December"
-];
-
-var dayNames=["SUN","MON","TUE","WED","THU","FRI","SAT"];
-var shownDate=new Date();
-
 function updateClock(){
- var now=new Date();
- var h=("0"+now.getHours()).slice(-2);
- var m=("0"+now.getMinutes()).slice(-2);
- var s=("0"+now.getSeconds()).slice(-2);
-
+ var n=new Date();
+ function pad(v){return ("0"+v).slice(-2)}
  document.getElementById("clock").innerHTML=
- h+":"+m+":"+s;
+ pad(n.getHours())+":"+pad(n.getMinutes())+":"+pad(n.getSeconds());
 
- var options={
-  weekday:"long",
-  year:"numeric",
-  month:"long",
-  day:"numeric"
- };
+ var days=["Sunday","Monday","Tuesday","Wednesday",
+ "Thursday","Friday","Saturday"];
+ var months=["January","February","March","April",
+ "May","June","July","August","September",
+ "October","November","December"];
 
  document.getElementById("date").innerHTML=
- now.toLocaleDateString("en-GB",options);
+ days[n.getDay()]+" · "+pad(n.getDate())+" "+
+ months[n.getMonth()]+" "+n.getFullYear();
 }
+updateClock();
+setInterval(updateClock,1000);
+
+/* CALENDAR */
+var calendarDate=new Date();
 
 function drawCalendar(){
- var year=shownDate.getFullYear();
- var month=shownDate.getMonth();
- var first=new Date(year,month,1).getDay();
- var total=new Date(year,month+1,0).getDate();
- var today=new Date();
+ var y=calendarDate.getFullYear();
+ var m=calendarDate.getMonth();
+ var names=["January","February","March","April",
+ "May","June","July","August","September",
+ "October","November","December"];
 
- document.getElementById("month").innerHTML=
- monthNames[month]+" "+year;
+ document.getElementById("monthName").innerHTML=
+ names[m]+" "+y;
 
+ var first=(new Date(y,m,1).getDay()+6)%7;
+ var total=new Date(y,m+1,0).getDate();
+ var now=new Date();
+ var week=["MON","TUE","WED","THU","FRI","SAT","SUN"];
  var html="";
+
  for(var i=0;i<7;i++){
-  html+='<div class="weekday">'+dayNames[i]+'</div>';
+  html+='<div class="weekday">'+week[i]+'</div>';
  }
-
- for(var j=0;j<first;j++){
-  html+='<div></div>';
+ for(var e=0;e<first;e++){
+  html+='<div class="day">&nbsp;</div>';
  }
-
  for(var d=1;d<=total;d++){
-  var cls="";
-  if(d===today.getDate() &&
-     month===today.getMonth() &&
-     year===today.getFullYear()){
-   cls=" today";
-  }
-  html+='<div class="day'+cls+'">'+d+'</div>';
+  var cls="day";
+  if(d===now.getDate()&&m===now.getMonth()&&
+     y===now.getFullYear()) cls+=" today";
+  html+='<div class="'+cls+'">'+d+'</div>';
  }
-
  document.getElementById("calendar").innerHTML=html;
 }
-
-function changeMonth(amount){
- shownDate.setMonth(shownDate.getMonth()+amount);
+function changeMonth(v){
+ calendarDate.setMonth(calendarDate.getMonth()+v);
  drawCalendar();
 }
+drawCalendar();
 
-function weatherInfo(code){
- if(code===0)return ["☀","Clear sky"];
- if(code===1)return ["🌤","Mainly clear"];
- if(code===2)return ["⛅","Partly cloudy"];
- if(code===3)return ["☁","Overcast"];
- if(code===45 || code===48)return ["🌫","Fog"];
- if(code>=51 && code<=67)return ["🌧","Drizzle / Rain"];
- if(code>=71 && code<=77)return ["❄","Snow"];
- if(code>=80 && code<=82)return ["🌦","Rain showers"];
- if(code>=85 && code<=86)return ["❄","Snow showers"];
- if(code>=95)return ["⛈","Thunderstorm"];
- return ["🌡","Weather update"];
+/* WEATHER */
+function weatherText(c){
+ if(c===0)return "Clear sky ☀";
+ if(c===1)return "Mainly clear";
+ if(c===2)return "Partly cloudy";
+ if(c===3)return "Overcast ☁";
+ if(c===45||c===48)return "Fog";
+ if(c>=51&&c<=57)return "Drizzle";
+ if(c>=61&&c<=67)return "Rain 🌧";
+ if(c>=71&&c<=77)return "Snow ❄";
+ if(c>=80&&c<=82)return "Rain showers";
+ if(c>=85&&c<=86)return "Snow showers";
+ if(c>=95)return "Thunderstorm";
+ return "Weather conditions";
 }
-
 
 function loadWeather(){
  var url="https://api.open-meteo.com/v1/forecast"+
  "?latitude=50.8503&longitude=4.3517"+
- "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
+ "&current=temperature_2m,relative_humidity_2m,"+
+ "apparent_temperature,weather_code,wind_speed_10m"+
  "&daily=weather_code,temperature_2m_max,temperature_2m_min"+
  "&timezone=Europe%2FBrussels&forecast_days=3";
 
- fetch(url)
- .then(function(response){
-  if(!response.ok) throw new Error("Weather error");
-  return response.json();
- })
- .then(function(data){
-  var c=data.current;
-  var info=weatherInfo(c.weather_code);
+ var req=new XMLHttpRequest();
+ req.open("GET",url,true);
+ req.timeout=15000;
 
-  document.getElementById("weatherIcon").innerHTML=info[0];
-  document.getElementById("temperature").innerHTML=Math.round(c.temperature_2m)+"°C";
-  document.getElementById("description").innerHTML=info[1];
-  document.getElementById("humidity").innerHTML=c.relative_humidity_2m+"%";
-  document.getElementById("wind").innerHTML=Math.round(c.wind_speed_10m)+" km/h";
-  document.getElementById("feels").innerHTML=Math.round(c.apparent_temperature)+"°C";
+ req.onreadystatechange=function(){
+  if(req.readyState!==4)return;
 
-  var d=data.daily;
-  var names=["Today","Tomorrow","Day after"];
-  var html="";
+  if(req.status===200){
+   try{
+    var data=JSON.parse(req.responseText);
+    var c=data.current;
 
-  for(var i=0;i<3;i++){
-   var info2=weatherInfo(d.weather_code[i]);
-   html+='<div class="forecast-item">'+names[i]+
-   '<strong>'+info2[0]+'</strong>'+info2[1]+'<br>'+
-   Math.round(d.temperature_2m_max[i])+'° / '+
-   Math.round(d.temperature_2m_min[i])+'°</div>';
-  }
+    document.getElementById("temperature").innerHTML=
+     Math.round(c.temperature_2m)+"°C";
+    document.getElementById("description").innerHTML=
+     weatherText(c.weather_code);
+    document.getElementById("details").innerHTML=
+     "HUMIDITY: "+c.relative_humidity_2m+"%<br>"+
+     "WIND: "+c.wind_speed_10m+" km/h<br>"+
+     "FEELS LIKE: "+Math.round(c.apparent_temperature)+"°C";
 
-  document.getElementById("forecast").innerHTML=html;
-  document.getElementById("weatherStatus").innerHTML="Weather updated";
- })
- .catch(function(){
-  weatherError();
- });
-}
-
+    var f="<b>3 DAY FORECAST</b><br>";
+    for(var i=0;i<data.daily.time.length;i++){
+     var p=data.daily.time[i].split("-");
+     f+=p[2]+"/"+p[1]+" · "+
+     weatherText(data.daily.weather_code[i])+" · "+
+     Math.round(data.daily.temperature_2m_min[i])+"° / "+
+     Math.round(data.daily.temperature_2m_max[i])+"°<br>";
     }
-   }else{
-    weatherError();
+    document.getElementById("forecast").innerHTML=f;
+   }catch(e){
+    document.getElementById("description").innerHTML=
+     "Weather data error";
    }
+  }else{
+   document.getElementById("description").innerHTML=
+    "Weather unavailable";
   }
  };
 
- request.ontimeout=function(){weatherError();};
- request.onerror=function(){weatherError();};
- request.send(null);
+ req.ontimeout=function(){
+  document.getElementById("description").innerHTML=
+   "Connection timeout";
+ };
+ req.onerror=function(){
+  document.getElementById("description").innerHTML=
+   "Connection error";
+ };
+ req.send();
 }
-
-function weatherError(){
- document.getElementById("description").innerHTML=
-  "Weather unavailable";
- document.getElementById("weatherStatus").innerHTML=
-  "Check internet connection and try again later.";
-}
-
-updateClock();
-drawCalendar();
 loadWeather();
-
-setInterval(updateClock,1000);
-setInterval(loadWeather,1800000);
+setInterval(loadWeather,600000);
 </script>
 </body>
 </html>
