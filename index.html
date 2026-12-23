@@ -343,41 +343,33 @@ function changeMonth(direction) {
 drawCalendar();
 
 
+
 /* BRUSSELS WEATHER */
 
 function loadWeather() {
-    var url =
-        "https://api.open-meteo.com/v1/forecast" +
-        "?latitude=50.8503" +
-        "&longitude=4.3517" +
-        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
-        "&timezone=Europe%2FBrussels";
-
+    var url = "https://wttr.in/Brussels?format=j1";
     var request = new XMLHttpRequest();
 
     request.open("GET", url, true);
-    request.timeout = 12000;
+    request.timeout = 15000;
 
     request.onreadystatechange = function() {
         if (request.readyState === 4) {
             if (request.status === 200) {
                 try {
                     var data = JSON.parse(request.responseText);
-                    var current = data.current;
+                    var current = data.current_condition[0];
 
                     document.getElementById("temperature").innerHTML =
-                        Math.round(current.temperature_2m) + "°C";
+                        current.temp_C + "°C";
 
                     document.getElementById("weatherInfo").innerHTML =
-                        "Resimțită: " +
-                        Math.round(current.apparent_temperature) + "°C" +
-                        "<br>Umiditate: " +
-                        current.relative_humidity_2m + "%" +
-                        "<br>Vânt: " +
-                        current.wind_speed_10m + " km/h";
+                        "Resimțită: " + current.FeelsLikeC + "°C" +
+                        "<br>Umiditate: " + current.humidity + "%" +
+                        "<br>Vânt: " + current.windspeedKmph + " km/h";
 
                     document.getElementById("weatherStatus").innerHTML =
-                        "Date actualizate";
+                        "Brussels • Date actualizate";
 
                 } catch (e) {
                     showWeatherError();
@@ -391,11 +383,7 @@ function loadWeather() {
     request.onerror = showWeatherError;
     request.ontimeout = showWeatherError;
 
-    try {
-        request.send(null);
-    } catch (e) {
-        showWeatherError();
-    }
+    request.send(null);
 }
 
 function showWeatherError() {
