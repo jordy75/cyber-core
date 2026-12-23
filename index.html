@@ -5,170 +5,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CYBER//CORE 3.0</title>
+<title>CYBER CORE 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:16px;
- background:#030713;
- color:#eafaff;
+html,body{
+ margin:0;width:100%;min-height:100%;
+ background:#030713;color:#eafaff;
  font-family:Arial,sans-serif;
- text-align:center;
 }
+body{padding:18px}
 .header{
- font-size:24px;
- letter-spacing:5px;
+ text-align:center;
  color:#55eaff;
- text-shadow:0 0 15px #00cfff;
- margin:18px 0 28px;
+ font-size:23px;
  font-weight:bold;
+ letter-spacing:6px;
+ text-shadow:0 0 15px #00cfff;
+ margin:8px 0 24px;
 }
 .subtitle{
- color:#8866ff;
- letter-spacing:4px;
- font-size:10px;
- margin-top:8px;
+ color:#9875ff;font-size:10px;
+ letter-spacing:4px;margin-top:7px;
+}
+.dashboard{
+ display:flex;
+ flex-direction:row;
+ align-items:stretch;
+ justify-content:center;
+ max-width:1100px;
+ margin:auto;
+ gap:18px;
 }
 .panel{
- max-width:650px;
- margin:18px auto;
- padding:22px 12px;
- border:1px solid #155d82;
- border-radius:15px;
- background:linear-gradient(145deg,#101d35,#080d1d);
- box-shadow:0 0 20px rgba(0,195,255,.15),
- inset 0 0 20px rgba(90,40,255,.05);
+ flex:1;
+ min-width:0;
+ min-height:300px;
+ padding:25px 12px;
+ border:1px solid #17648b;
+ border-radius:17px;
+ background:linear-gradient(145deg,#101d36,#080d1c);
+ box-shadow:0 0 22px rgba(0,195,255,.17),
+ inset 0 0 22px rgba(90,40,255,.06);
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
 }
 .title{
  color:#a17bff;
  font-size:14px;
  letter-spacing:4px;
- margin-bottom:18px;
+ margin-bottom:28px;
 }
 .clock{
- font-size:clamp(48px,12vw,88px);
- font-weight:bold;
  color:#65f4ff;
+ font-size:clamp(50px,9vw,100px);
+ font-weight:bold;
  letter-spacing:2px;
- text-shadow:0 0 8px #00d9ff,0 0 25px #008cff;
+ text-shadow:0 0 10px #00d9ff,0 0 30px #008cff;
  white-space:nowrap;
 }
 .date{
- color:#b5c8e8;
- font-size:15px;
- margin-top:12px;
+ color:#c1d5ed;
+ font-size:17px;
+ margin-top:20px;
  letter-spacing:1px;
 }
-.calendar-controls{margin-bottom:15px}
-button{
- background:#101e3c;
- color:#55eaff;
- border:1px solid #237ba7;
- border-radius:7px;
- padding:9px 18px;
- font-size:17px;
- margin:0 10px;
-}
-#monthName{
- display:inline-block;
- min-width:125px;
- color:white;
- font-size:16px;
-}
-#calendar{max-width:430px;margin:auto}
-.weekday,.day{
- display:inline-block;
- width:13.5%;
- padding:10px 0;
- vertical-align:middle;
-}
-.weekday{
- color:#4cddff;
- font-size:11px;
- font-weight:bold;
-}
-.day{
- color:#d5e5ff;
- font-size:14px;
- border-radius:7px;
-}
-.today{
- background:#087da9;
- color:white;
- box-shadow:0 0 12px #00cfff;
- font-weight:bold;
-}
 .temperature{
- font-size:76px;
  color:#5ceeff;
+ font-size:clamp(55px,8vw,95px);
  font-weight:bold;
  text-shadow:0 0 12px #00d9ff,0 0 30px #007bff;
- margin:10px 0;
+ margin:5px 0;
 }
 .weather-description{
- color:#d9e8ff;
- font-size:18px;
+ color:#d9e8ff;font-size:20px;
+ margin-top:8px;
 }
 .details{
- color:#9cb9d9;
- font-size:14px;
- line-height:2;
- margin-top:15px;
-}
-.forecast{
- color:#b8d2f3;
- font-size:13px;
- line-height:2;
- margin-top:18px;
+ color:#a8c4e3;
+ font-size:15px;
+ line-height:2.1;
+ margin-top:20px;
 }
 .footer{
  color:#46627e;
+ text-align:center;
  font-size:10px;
  letter-spacing:3px;
- margin:30px 0 15px;
+ margin:25px 0 5px;
 }
-@media(max-width:380px){
+@media(max-width:600px){
  body{padding:9px}
- .clock{font-size:48px}
- .temperature{font-size:60px}
- .panel{padding:18px 5px}
- .weekday,.day{padding:9px 0}
+ .header{margin:8px 0 15px;font-size:19px}
+ .dashboard{gap:9px}
+ .panel{min-height:240px;padding:15px 5px}
+ .title{font-size:10px;letter-spacing:2px;margin-bottom:20px}
+ .clock{font-size:8vw}
+ .date{font-size:12px}
+ .temperature{font-size:9vw}
+ .weather-description{font-size:14px}
+ .details{font-size:11px}
 }
 </style>
 </head>
 <body>
 
 <div class="header">
-CYBER//CORE
-<div class="subtitle">NEXT GENERATION INTERFACE · 3.0</div>
+CYBER//CORE 3.0
+<div class="subtitle">NEXT GENERATION INTERFACE</div>
 </div>
 
+<div class="dashboard">
+
 <div class="panel">
- <div class="title">◈ SYSTEM CLOCK ◈</div>
+ <div class="title">◈ DIGITAL CLOCK ◈</div>
  <div class="clock" id="clock">00:00:00</div>
  <div class="date" id="date">Loading...</div>
-</div>
-
-<div class="panel">
- <div class="title">◈ MONTHLY CALENDAR ◈</div>
- <div class="calendar-controls">
-  <button onclick="changeMonth(-1)">&lt;</button>
-  <span id="monthName"></span>
-  <button onclick="changeMonth(1)">&gt;</button>
- </div>
- <div id="calendar"></div>
 </div>
 
 <div class="panel">
  <div class="title">◈ BRUSSELS WEATHER ◈</div>
  <div class="temperature" id="temperature">--°C</div>
  <div class="weather-description" id="description">
- Connecting to weather system...
+ Connecting...
  </div>
  <div class="details" id="details">
- Humidity: --<br>Wind: --<br>Feels like: --°C
+ HUMIDITY: --<br>
+ WIND: --<br>
+ FEELS LIKE: --°C
  </div>
- <div class="forecast" id="forecast"></div>
+</div>
+
 </div>
 
 <div class="footer">
@@ -195,55 +163,15 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-/* CALENDAR */
-var calendarDate=new Date();
-
-function drawCalendar(){
- var y=calendarDate.getFullYear();
- var m=calendarDate.getMonth();
- var names=["January","February","March","April",
- "May","June","July","August","September",
- "October","November","December"];
-
- document.getElementById("monthName").innerHTML=
- names[m]+" "+y;
-
- var first=(new Date(y,m,1).getDay()+6)%7;
- var total=new Date(y,m+1,0).getDate();
- var now=new Date();
- var week=["MON","TUE","WED","THU","FRI","SAT","SUN"];
- var html="";
-
- for(var i=0;i<7;i++){
-  html+='<div class="weekday">'+week[i]+'</div>';
- }
- for(var e=0;e<first;e++){
-  html+='<div class="day">&nbsp;</div>';
- }
- for(var d=1;d<=total;d++){
-  var cls="day";
-  if(d===now.getDate()&&m===now.getMonth()&&
-     y===now.getFullYear()) cls+=" today";
-  html+='<div class="'+cls+'">'+d+'</div>';
- }
- document.getElementById("calendar").innerHTML=html;
-}
-function changeMonth(v){
- calendarDate.setMonth(calendarDate.getMonth()+v);
- drawCalendar();
-}
-drawCalendar();
-
-/* WEATHER */
 function weatherText(c){
- if(c===0)return "Clear sky ☀";
+ if(c===0)return "Clear sky";
  if(c===1)return "Mainly clear";
  if(c===2)return "Partly cloudy";
- if(c===3)return "Overcast ☁";
+ if(c===3)return "Overcast";
  if(c===45||c===48)return "Fog";
  if(c>=51&&c<=57)return "Drizzle";
- if(c>=61&&c<=67)return "Rain 🌧";
- if(c>=71&&c<=77)return "Snow ❄";
+ if(c>=61&&c<=67)return "Rain";
+ if(c>=71&&c<=77)return "Snow";
  if(c>=80&&c<=82)return "Rain showers";
  if(c>=85&&c<=86)return "Snow showers";
  if(c>=95)return "Thunderstorm";
@@ -255,12 +183,11 @@ function loadWeather(){
  "?latitude=50.8503&longitude=4.3517"+
  "&current=temperature_2m,relative_humidity_2m,"+
  "apparent_temperature,weather_code,wind_speed_10m"+
- "&daily=weather_code,temperature_2m_max,temperature_2m_min"+
- "&timezone=Europe%2FBrussels&forecast_days=3";
+ "&timezone=Europe%2FBrussels";
 
  var req=new XMLHttpRequest();
  req.open("GET",url,true);
- req.timeout=15000;
+ req.timeout=20000;
 
  req.onreadystatechange=function(){
   if(req.readyState!==4)return;
@@ -272,22 +199,15 @@ function loadWeather(){
 
     document.getElementById("temperature").innerHTML=
      Math.round(c.temperature_2m)+"°C";
+
     document.getElementById("description").innerHTML=
      weatherText(c.weather_code);
+
     document.getElementById("details").innerHTML=
      "HUMIDITY: "+c.relative_humidity_2m+"%<br>"+
      "WIND: "+c.wind_speed_10m+" km/h<br>"+
      "FEELS LIKE: "+Math.round(c.apparent_temperature)+"°C";
 
-    var f="<b>3 DAY FORECAST</b><br>";
-    for(var i=0;i<data.daily.time.length;i++){
-     var p=data.daily.time[i].split("-");
-     f+=p[2]+"/"+p[1]+" · "+
-     weatherText(data.daily.weather_code[i])+" · "+
-     Math.round(data.daily.temperature_2m_min[i])+"° / "+
-     Math.round(data.daily.temperature_2m_max[i])+"°<br>";
-    }
-    document.getElementById("forecast").innerHTML=f;
    }catch(e){
     document.getElementById("description").innerHTML=
      "Weather data error";
