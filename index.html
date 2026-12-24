@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -7,261 +6,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-orientations" content="landscape">
-
-<title>CYBER//CORE 7.0</title>
+<title>CYBER//CORE 8.0</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  width: 100%;
-  height: 100%;
-  background: #050816;
+  background: #050914;
   color: #00eaff;
   font-family: Arial, sans-serif;
+  height: 100vh;
   overflow: hidden;
 }
 
 .container {
-  width: 100%;
+  display: flex;
   height: 100vh;
-  min-height: 100%;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-}
-
-.header {
-  color: #a855f7;
-  text-align: center;
-  font-size: 19px;
-  letter-spacing: 7px;
-  padding: 8px;
-}
-
-.main {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: row;
-  gap: 18px;
-}
-
-.clock-area {
-  flex: 2;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
   align-items: center;
-  background: #080e20;
-  border: 1px solid #16435b;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(0,234,255,0.12);
+  justify-content: space-around;
+  padding: 20px;
 }
 
 .clock {
-  font-size: 95px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-shadow: 0 0 12px #00eaff, 0 0 30px #00eaff;
-}
-
-.date {
-  color: #bd9cff;
-  font-size: 23px;
+  width: 60%;
   text-align: center;
-  margin-top: 20px;
 }
 
-.line {
-  width: 150px;
-  height: 2px;
-  background: #00eaff;
-  box-shadow: 0 0 15px #00eaff;
-  margin-top: 25px;
+.brand {
+  color: #a56bff;
+  font-size: 22px;
+  letter-spacing: 6px;
+  margin-bottom: 30px;
+}
+
+#time {
+  font-size: 100px;
+  font-weight: bold;
+  text-shadow: 0 0 20px #00dfff;
+}
+
+#date {
+  color: #a56bff;
+  font-size: 23px;
+  margin-top: 20px;
 }
 
 .weather {
-  flex: 1;
-  min-width: 190px;
-  background: #080e20;
-  border: 1px solid #253b65;
-  border-radius: 20px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 0 20px rgba(168,85,247,0.12);
+  width: 35%;
+  text-align: center;
+  border-left: 2px solid #673baf;
+  padding: 20px;
 }
 
-.weather-title {
-  color: #a855f7;
-  font-size: 18px;
+.city {
+  color: #a56bff;
+  font-size: 25px;
   letter-spacing: 3px;
-  text-align: center;
-  margin-bottom: 22px;
 }
 
-.temperature {
-  color: #00eaff;
-  font-size: 57px;
-  font-weight: bold;
-  text-align: center;
+#temperature {
+  font-size: 70px;
+  margin: 25px 0;
   text-shadow: 0 0 15px #00eaff;
-  margin-bottom: 8px;
 }
 
-.weather-label {
-  color: #8196b8;
-  font-size: 12px;
-  text-align: center;
-  margin-bottom: 17px;
+.detail {
+  font-size: 19px;
+  margin: 18px 0;
+  color: #d3eaff;
 }
 
-.weather-row {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 8px;
+#status {
+  color: #a56bff;
+  font-size: 14px;
+  margin-top: 25px;
 }
 
-.weather-value {
-  color: #ffffff;
-  font-size: 20px;
-  text-align: center;
-}
-
-.weather-status {
-  color: #7185a5;
-  font-size: 11px;
-  text-align: center;
-  margin-top: 20px;
-}
-
-.footer {
-  color: #526985;
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 5px;
-  padding: 10px;
-}
-
-@media (max-height: 650px) {
+@media (orientation: portrait) {
   .container {
-    padding: 10px;
+    flex-direction: column;
   }
-
-  .clock {
-    font-size: 75px;
+  .clock, .weather {
+    width: 100%;
   }
-
-  .date {
-    font-size: 19px;
-  }
-
-  .temperature {
-    font-size: 42px;
-  }
-
   .weather {
-    padding: 10px;
+    border-left: none;
+    border-top: 2px solid #673baf;
   }
-
-  .weather-title {
-    margin-bottom: 10px;
+  #time {
+    font-size: 65px;
   }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <div class="header">
-    CYBER // CORE SYSTEM
+  <div class="clock">
+    <div class="brand">CYBER//CORE 8.0</div>
+    <div id="time">00:00:00</div>
+    <div id="date"></div>
   </div>
 
-  <div class="main">
-
-    <div class="clock-area">
-      <div class="clock" id="clock">00:00:00</div>
-      <div class="date" id="date">Se încarcă...</div>
-      <div class="line"></div>
-    </div>
-
-    <div class="weather">
-
-      <div class="weather-title">
-        BRUSSELS WEATHER
-      </div>
-
-      <div class="temperature" id="temperature">
-        --°C
-      </div>
-
-      <div class="weather-label">
-        TEMPERATURA ACTUALĂ
-      </div>
-
-      <div class="weather-row">
-        <div>
-          <div class="weather-value" id="feels">--°C</div>
-          <div class="weather-label">RESIMȚITĂ</div>
-        </div>
-
-        <div>
-          <div class="weather-value" id="humidity">--%</div>
-          <div class="weather-label">UMIDITATE</div>
-        </div>
-      </div>
-
-      <div class="weather-row">
-        <div>
-          <div class="weather-value" id="wind">--</div>
-          <div class="weather-label">VÂNT km/h</div>
-        </div>
-      </div>
-
-      <div class="weather-status" id="weatherStatus">
-        Conectare meteo...
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="footer">
-    CYBER//CORE 7.0 • DIGITAL INTERFACE
+  <div class="weather">
+    <div class="city">BRUSSELS</div>
+    <div id="temperature">--°C</div>
+    <div class="detail">Resimțită: <span id="feels">--</span></div>
+    <div class="detail">Umiditate: <span id="humidity">--</span></div>
+    <div class="detail">Vânt: <span id="wind">--</span></div>
+    <div id="status">Se conectează...</div>
   </div>
 
 </div>
 
 <script>
-var days = [
-  "Duminică", "Luni", "Marți", "Miercuri",
-  "Joi", "Vineri", "Sâmbătă"
-];
-
-var months = [
-  "Ianuarie", "Februarie", "Martie", "Aprilie",
-  "Mai", "Iunie", "Iulie", "August",
-  "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
-];
-
 function updateClock() {
   var now = new Date();
 
-  var h = ("0" + now.getHours()).slice(-2);
-  var m = ("0" + now.getMinutes()).slice(-2);
-  var s = ("0" + now.getSeconds()).slice(-2);
+  function two(n) {
+    return n < 10 ? "0" + n : n;
+  }
 
-  document.getElementById("clock").innerHTML =
-    h + ":" + m + ":" + s;
+  document.getElementById("time").innerHTML =
+    two(now.getHours()) + ":" +
+    two(now.getMinutes()) + ":" +
+    two(now.getSeconds());
+
+  var days = [
+    "Duminică", "Luni", "Marți", "Miercuri",
+    "Joi", "Vineri", "Sâmbătă"
+  ];
+
+  var months = [
+    "ianuarie", "februarie", "martie", "aprilie",
+    "mai", "iunie", "iulie", "august",
+    "septembrie", "octombrie", "noiembrie", "decembrie"
+  ];
 
   document.getElementById("date").innerHTML =
     days[now.getDay()] + ", " +
@@ -270,81 +155,57 @@ function updateClock() {
     now.getFullYear();
 }
 
-function showWeatherError(message) {
-  document.getElementById("weatherStatus").innerHTML = message;
-}
-
-function cyberWeatherCallback(data) {
-  try {
-    if (!data || !data.current) {
-      showWeatherError("Date meteo indisponibile");
-      return;
-    }
-
-    var c = data.current;
-
-    document.getElementById("temperature").innerHTML =
-      c.temperature_2m + "°C";
-
-    document.getElementById("feels").innerHTML =
-      c.apparent_temperature + "°C";
-
-    document.getElementById("humidity").innerHTML =
-      c.relative_humidity_2m + "%";
-
-    document.getElementById("wind").innerHTML =
-      c.wind_speed_10m;
-
-    showWeatherError("BRUSSELS • ACTUALIZAT");
-
-  } catch (error) {
-    showWeatherError("Eroare la afisarea vremii");
-  }
-}function loadWeather() {
-  if (!data || !data.current) {
-    showWeatherError("Date meteo indisponibile");
-    return;
-  }
-
-  var c = data.current;
-
-  document.getElementById("temperature").innerHTML =
-    c.temperature_2m + "°C";
-
-  document.getElementById("feels").innerHTML =
-    c.apparent_temperature + "°C";
-
-  document.getElementById("humidity").innerHTML =
-    c.relative_humidity_2m + "%";
-
-  document.getElementById("wind").innerHTML =
-    c.wind_speed_10m;
-
-  showWeatherError("BRUSSELS • ACTUALIZAT");
-}
-
 function loadWeather() {
-  var oldScript = document.getElementById("weatherScript");
+  var xhr = new XMLHttpRequest();
 
-  if (oldScript && oldScript.parentNode) {
-    oldScript.parentNode.removeChild(oldScript);
-  }
+  var url =
+    "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=50.8503" +
+    "&longitude=4.3517" +
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m" +
+    "&timezone=Europe%2FBrussels";
 
-  showWeatherError("Se actualizează vremea...");
+  xhr.open("GET", url, true);
 
-  var script = document.createElement("script");
-  script.id = "weatherScript";
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var c = data.current;
 
-  script.src =
-    "https://cyber-weather.jordy-75.workers.dev/" +
-    "?callback=cyberWeatherCallback&v=" +
-    new Date().getTime();
+          document.getElementById("temperature").innerHTML =
+            Math.round(c.temperature_2m) + "°C";
 
-  script.onerror = function() {
-    showWeatherError("TEST CONEXIUNE");
+          document.getElementById("feels").innerHTML =
+            Math.round(c.apparent_temperature) + "°C";
+
+          document.getElementById("humidity").innerHTML =
+            c.relative_humidity_2m + "%";
+
+          document.getElementById("wind").innerHTML =
+            c.wind_speed_10m + " km/h";
+
+          document.getElementById("status").innerHTML =
+            "BRUSSELS • ACTUALIZAT";
+
+        } catch(e) {
+          document.getElementById("status").innerHTML =
+            "Eroare date meteo";
+        }
+      } else {
+        document.getElementById("status").innerHTML =
+          "Meteo indisponibil";
+      }
+    }
   };
 
-  document.body.appendChild(script);
+  xhr.onerror = function() {
+    document.getElementById("status").innerHTML =
+      "Eroare conexiune meteo";
+  };
+
+  xhr.send(null);
 }
 
 updateClock();
