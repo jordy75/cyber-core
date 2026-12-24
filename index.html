@@ -155,38 +155,10 @@ function updateClock() {
     now.getFullYear();
 }
 
-function loadWeather() {
-  
-function loadWeather() {
-  var xhr = new XMLHttpRequest();
-
-  xhr.open(
-    "GET",
-    "https://wttr.in/Brussels?format=j1",
-    true
-  );
-
-  xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4) {
-      if (xhr.status === 200) {
-        try {
-          var data = JSON.parse(xhr.responseText);
-          var current = data.current_condition[0];
-
-          document.getElementById("temperature").innerHTML =
-            current.temp_C + "°C";
-
-          document.getElementById("feels").innerHTML =
-            current.FeelsLikeC + "°C";
-
-          document.getElementById("humidity").innerHTML =
-            current.humidity + "%";
-
-          document.getElementById("wind").innerHTML =
-            current.windspeedKmph + " km/h";
-
-          document.getElementById("status").innerHTML =
-            "BRUSSELS • ACTUALIZAT";
+function loadWeather() {function loadWeather() {
+  document.getElementById("status").innerHTML =
+    '<iframe src="https://wttr.in/Brussels?format=3" style="width:100%;height:50px;border:0;background:transparent;"></iframe>';
+}
 
         } catch(e) {
           document.getElementById("status").innerHTML =
