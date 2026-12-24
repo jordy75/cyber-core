@@ -156,35 +156,34 @@ function updateClock() {
 }
 
 function loadWeather() {
+  
+function loadWeather() {
   var xhr = new XMLHttpRequest();
 
-  var url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=50.8503" +
-    "&longitude=4.3517" +
-    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m" +
-    "&timezone=Europe%2FBrussels";
-
-  xhr.open("GET", url, true);
+  xhr.open(
+    "GET",
+    "https://wttr.in/Brussels?format=j1",
+    true
+  );
 
   xhr.onreadystatechange = function() {
     if (xhr.readyState === 4) {
       if (xhr.status === 200) {
         try {
           var data = JSON.parse(xhr.responseText);
-          var c = data.current;
+          var current = data.current_condition[0];
 
           document.getElementById("temperature").innerHTML =
-            Math.round(c.temperature_2m) + "°C";
+            current.temp_C + "°C";
 
           document.getElementById("feels").innerHTML =
-            Math.round(c.apparent_temperature) + "°C";
+            current.FeelsLikeC + "°C";
 
           document.getElementById("humidity").innerHTML =
-            c.relative_humidity_2m + "%";
+            current.humidity + "%";
 
           document.getElementById("wind").innerHTML =
-            c.wind_speed_10m + " km/h";
+            current.windspeedKmph + " km/h";
 
           document.getElementById("status").innerHTML =
             "BRUSSELS • ACTUALIZAT";
@@ -206,6 +205,7 @@ function loadWeather() {
   };
 
   xhr.send(null);
+}
 }
 
 updateClock();
