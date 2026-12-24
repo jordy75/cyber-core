@@ -137,22 +137,16 @@ function updateClock() {
     two(now.getMinutes()) + ":" +
     two(now.getSeconds());
 
-  var days = [
-    "Duminică", "Luni", "Marți", "Miercuri",
-    "Joi", "Vineri", "Sâmbătă"
-  ];
+  var days = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
 
-  var months = [
-    "ianuarie", "februarie", "martie", "aprilie",
-    "mai", "iunie", "iulie", "august",
-    "septembrie", "octombrie", "noiembrie", "decembrie"
-  ];
+  var months = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
 
   document.getElementById("date").innerHTML =
     days[now.getDay()] + ", " +
     now.getDate() + " " +
     months[now.getMonth()] + " " +
     now.getFullYear();
+}
 }
 
 function loadWeather() {function loadWeather() {
